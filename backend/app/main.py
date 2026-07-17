@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import create_db_and_tables
-from app.routers import auth, categories, transactions
+from app.routers import auth, categories, transactions, budgets
 
 app = FastAPI(title="Budget Tracker API")
 
@@ -18,6 +18,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(categories.router)
 app.include_router(transactions.router)
+app.include_router(budgets.router)
 
 
 @app.on_event("startup")
